@@ -1,0 +1,364 @@
+{
+  "form_name": "eci_form_6",
+  "page_name": "page_1",
+  "source_image": "C:\\Users\\Vaibhav\\Desktop\\ASYNAPSE2.0\\input_forms\\form1\\page1\\Form_6_English-1.png",
+  "image_size": {
+    "width": 1700,
+    "height": 2338
+  },
+  "total_boxes": 22,
+  "boxes": [
+    {
+      "field_id": "form_no",
+      "field_class": "office_field",
+      "norm_bbox": [
+        0.808,
+        0.066,
+        0.942,
+        0.08
+      ],
+      "bbox": [
+        1374,
+        154,
+        1601,
+        187
+      ]
+    },
+    {
+      "field_id": "assembly_constituency_no",
+      "field_class": "constituency_text",
+      "norm_bbox": [
+        0.501,
+        0.151,
+        0.54,
+        0.17
+      ],
+      "bbox": [
+        852,
+        353,
+        918,
+        397
+      ]
+    },
+    {
+      "field_id": "assembly_constituency_name",
+      "field_class": "constituency_text",
+      "norm_bbox": [
+        0.625,
+        0.151,
+        0.942,
+        0.17
+      ],
+      "bbox": [
+        1062,
+        353,
+        1601,
+        397
+      ]
+    },
+    {
+      "field_id": "parliamentary_constituency_no",
+      "field_class": "constituency_text",
+      "norm_bbox": [
+        0.501,
+        0.17,
+        0.54,
+        0.188
+      ],
+      "bbox": [
+        852,
+        397,
+        918,
+        440
+      ]
+    },
+    {
+      "field_id": "parliamentary_constituency_name",
+      "field_class": "constituency_text",
+      "norm_bbox": [
+        0.625,
+        0.17,
+        0.942,
+        0.188
+      ],
+      "bbox": [
+        1062,
+        397,
+        1601,
+        440
+      ]
+    },
+    {
+      "field_id": "name_official_first_middle",
+      "field_class": "name_grid",
+      "norm_bbox": [
+        0.045,
+        0.247,
+        0.773,
+        0.283
+      ],
+      "bbox": [
+        76,
+        577,
+        1314,
+        662
+      ]
+    },
+    {
+      "field_id": "name_official_surname",
+      "field_class": "name_grid",
+      "norm_bbox": [
+        0.188,
+        0.298,
+        0.773,
+        0.317
+      ],
+      "bbox": [
+        320,
+        697,
+        1314,
+        741
+      ]
+    },
+    {
+      "field_id": "passport_photo",
+      "field_class": "photo_box",
+      "norm_bbox": [
+        0.799,
+        0.248,
+        0.944,
+        0.365
+      ],
+      "bbox": [
+        1358,
+        580,
+        1605,
+        853
+      ]
+    },
+    {
+      "field_id": "name_english_first_middle",
+      "field_class": "name_grid",
+      "norm_bbox": [
+        0.045,
+        0.363,
+        0.773,
+        0.399
+      ],
+      "bbox": [
+        76,
+        849,
+        1314,
+        933
+      ]
+    },
+    {
+      "field_id": "name_english_surname",
+      "field_class": "name_grid",
+      "norm_bbox": [
+        0.188,
+        0.402,
+        0.773,
+        0.421
+      ],
+      "bbox": [
+        320,
+        940,
+        1314,
+        984
+      ]
+    },
+    {
+      "field_id": "relative_type_checkboxes",
+      "field_class": "checkbox_group",
+      "norm_bbox": [
+        0.051,
+        0.459,
+        0.72,
+        0.503
+      ],
+      "bbox": [
+        87,
+        1073,
+        1224,
+        1176
+      ]
+    },
+    {
+      "field_id": "relative_name_official",
+      "field_class": "relative_name_grid",
+      "norm_bbox": [
+        0.049,
+        0.509,
+        0.948,
+        0.527
+      ],
+      "bbox": [
+        83,
+        1190,
+        1612,
+        1232
+      ]
+    },
+    {
+      "field_id": "relative_name_english",
+      "field_class": "relative_name_grid",
+      "norm_bbox": [
+        0.049,
+        0.547,
+        0.948,
+        0.565
+      ],
+      "bbox": [
+        83,
+        1279,
+        1612,
+        1321
+      ]
+    },
+    {
+      "field_id": "mobile_no_grid",
+      "field_class": "contact_field",
+      "norm_bbox": [
+        0.493,
+        0.58,
+        0.81,
+        0.615
+      ],
+      "bbox": [
+        838,
+        1356,
+        1377,
+        1438
+      ]
+    },
+    {
+      "field_id": "email_id",
+      "field_class": "contact_field",
+      "norm_bbox": [
+        0.405,
+        0.616,
+        0.81,
+        0.633
+      ],
+      "bbox": [
+        688,
+        1440,
+        1377,
+        1480
+      ]
+    },
+    {
+      "field_id": "aadhaar_checkbox",
+      "field_class": "aadhaar_field",
+      "norm_bbox": [
+        0.083,
+        0.664,
+        0.116,
+        0.681
+      ],
+      "bbox": [
+        141,
+        1552,
+        197,
+        1592
+      ]
+    },
+    {
+      "field_id": "aadhaar_number_grid",
+      "field_class": "aadhaar_field",
+      "norm_bbox": [
+        0.336,
+        0.664,
+        0.714,
+        0.681
+      ],
+      "bbox": [
+        571,
+        1552,
+        1214,
+        1592
+      ]
+    },
+    {
+      "field_id": "no_aadhaar_checkbox",
+      "field_class": "aadhaar_field",
+      "norm_bbox": [
+        0.083,
+        0.691,
+        0.116,
+        0.708
+      ],
+      "bbox": [
+        141,
+        1616,
+        197,
+        1655
+      ]
+    },
+    {
+      "field_id": "gender_checkboxes",
+      "field_class": "gender_checkbox",
+      "norm_bbox": [
+        0.21,
+        0.717,
+        0.664,
+        0.735
+      ],
+      "bbox": [
+        357,
+        1676,
+        1129,
+        1718
+      ]
+    },
+    {
+      "field_id": "dob_dd_mm_yyyy_grid",
+      "field_class": "dob_field",
+      "norm_bbox": [
+        0.274,
+        0.739,
+        0.588,
+        0.757
+      ],
+      "bbox": [
+        466,
+        1728,
+        1000,
+        1770
+      ]
+    },
+    {
+      "field_id": "age_proof_checkboxes",
+      "field_class": "age_proof_checkbox",
+      "norm_bbox": [
+        0.083,
+        0.788,
+        0.779,
+        0.843
+      ],
+      "bbox": [
+        141,
+        1842,
+        1324,
+        1971
+      ]
+    },
+    {
+      "field_id": "present_address_full",
+      "field_class": "address_block",
+      "norm_bbox": [
+        0.146,
+        0.874,
+        0.947,
+        0.963
+      ],
+      "bbox": [
+        248,
+        2043,
+        1610,
+        2251
+      ]
+    }
+  ]
+}

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpecForm — Offline English Form OCR &amp; Key-Value Extractor</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #0f172a;
+      --border: #293548;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --printed: #38bdf8;
+      --handwritten: #22c55e;
+      --checkbox: #f59e0b;
+      --red: #ef4444;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 22px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    h1 { margin: 0 0 4px; font-size: 1.55rem; letter-spacing: -0.01em; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; }
+    .top-grid { display: grid; grid-template-columns: 420px 1fr; gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 960px) { .top-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+    .hidden { display: none; }
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 26px 14px;
+      text-align: center;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .dropzone:hover { border-color: var(--accent); color: var(--text); }
+    video {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #020617;
+      border: 1px solid var(--border);
+    }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+    select, button.primary, button.secondary {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    select { background: var(--card-2); color: var(--text); max-width: 100%; }
+    button.primary {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary {
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .status-bar { margin-top: 10px; font-size: 0.86rem; color: var(--accent); min-height: 20px; }
+
+    /* Interactive Overlay Canvas Container */
+    .preview-stage {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      max-height: 540px;
+      overflow: auto;
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .canvas-wrap {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+    }
+    #previewImg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    #overlayCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .legend label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .swatch.printed { border: 2px dashed var(--printed); background: rgba(56, 189, 248, 0.2); }
+    .swatch.handwritten { border: 2px solid var(--handwritten); background: rgba(34, 197, 94, 0.2); }
+    .swatch.checkbox { border: 2px solid var(--checkbox); background: rgba(245, 158, 11, 0.2); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .AUTO_ACCEPT, .handwritten { background: rgba(34,197,94,0.18); color: var(--handwritten); }
+    .REVIEW, .checkbox { background: rgba(245,158,11,0.18); color: var(--checkbox); }
+    .LOW_CONFIDENCE { background: rgba(239,68,68,0.18); color: var(--red); }
+    .printed { background: rgba(56,189,248,0.18); color: var(--printed); }
+    .EMPTY { background: rgba(148,163,184,0.18); color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr.active-row { background: rgba(56, 189, 248, 0.12); }
+    input.edit-word {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    input.edit-word:focus { outline: none; border-color: var(--accent); }
+    img.crop-thumb {
+      max-width: 130px;
+      max-height: 36px;
+      border-radius: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .conf-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>SpecForm — English Form Extractor</h1>
+        <div class="subtitle">Offline-First Printed &amp; Handwritten Detection, Spatial Key-Value Pairing &amp; Editable Verification</div>
+      </div>
+      <div class="row" style="margin-top:0;">
+        <button id="exportBtn" class="secondary" onclick="exportJson()" disabled>Export JSON</button>
+        <button id="saveEditsBtn" class="primary" onclick="saveEdits()" disabled>Save Edits</button>
+        <button class="secondary" onclick="triggerSync()">Sync Pending</button>
+      </div>
+    </header>
+
+    <div class="top-grid">
+      <!-- Input Controls -->
+      <div class="card">
+        <div class="tabs">
+          <button id="tabUpload" class="tab-btn active" onclick="switchInputMode('upload')">Upload Image</button>
+          <button id="tabScan" class="tab-btn" onclick="switchInputMode('scan')">Scan Image (Camera)</button>
+        </div>
+
+        <div id="uploadPane">
+          <div class="dropzone" onclick="document.getElementById('fileInput').click()">
+            Click to select any English form image (.jpg, .jpeg, .png)
+          </div>
+          <input id="fileInput" type="file" accept="image/*" class="hidden" onchange="onFileSelected(event)" />
+        </div>
+
+        <div id="scanPane" class="hidden">
+          <video id="cameraVideo" autoplay playsinline></video>
+          <canvas id="snapCanvas" class="hidden"></canvas>
+          <div class="row">
+            <button class="secondary" onclick="startCamera()">Start Camera</button>
+            <button class="primary" onclick="captureSnapshot()">Capture Snapshot</button>
+            <button class="secondary" onclick="stopCamera()">Stop</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="formPreset" style="color:var(--muted); font-size:0.86rem;">Detection Mode:</label>
+          <select id="formPreset" style="flex:1;">
+            <option value="auto" selected>Auto-Detect Any English Form (Printed + Handwritten + KV)</option>
+            <option value="form6_page1">Template: ECI Form-6 Page 1 (ASYNAPSE2.0)</option>
+            <option value="form6_page1_test2">Template: ECI Form-6 Page 1 (Sample 2)</option>
+            <option value="form6_page2">Template: ECI Form-6 Page 2 (Sample 1)</option>
+          </select>
+        </div>
+        <div class="row">
+          <button id="extractBtn" class="primary" style="width:100%;" onclick="runExtraction()" disabled>Extract Boxes &amp; Key-Value Pairs</button>
+        </div>
+        <div id="statusBar" class="status-bar"></div>
+      </div>
+
+      <!-- Interactive Bounding Box Overlay Preview -->
+      <div class="card">
+        <div class="legend">
+          <strong style="color:var(--text);">Interactive Overlay:</strong>
+          <label><input type="checkbox" id="chkPrinted" checked onchange="drawOverlay()" /><span class="swatch printed"></span> Printed Keys</label>
+          <label><input type="checkbox" id="chkHandwritten" checked onchange="drawOverlay()" /><span class="swatch handwritten"></span> Handwritten Values</label>
+          <label><input type="checkbox" id="chkCheckbox" checked onchange="drawOverlay()" /><span class="swatch checkbox"></span> Checkboxes</label>
+          <label><input type="checkbox" id="chkLinks" checked onchange="drawOverlay()" /> KV Links</label>
+        </div>
+        <div class="preview-stage">
+          <div id="emptyPreview" style="padding:120px 20px; color:var(--muted); text-align:center;">
+            Upload or scan a form image to preview detected printed &amp; handwritten bounding boxes.
+          </div>
+          <div id="canvasWrap" class="canvas-wrap hidden">
+            <img id="previewImg" alt="Form Preview" onload="syncCanvasSize()" />
+            <canvas id="overlayCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Card -->
+    <div class="card">
+      <div class="row" style="justify-content:space-between; margin-top:0; margin-bottom:10px;">
+        <div class="tabs" style="margin-bottom:0; max-width:460px;">
+          <button id="viewKvBtn" class="tab-btn active" onclick="switchResultView('kv')">Key-Value Pairs (<span id="kvCount">0</span>)</button>
+          <button id="viewBoxesBtn" class="tab-btn" onclick="switchResultView('boxes')">All Detected Boxes (<span id="boxCount">0</span>)</button>
+        </div>
+        <span id="recordMeta" style="color:var(--muted); font-size:0.84rem;"></span>
+      </div>
+
+      <!-- Key-Value Pairs Table -->
+      <div id="kvView">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Printed Key (Editable)</th>
+              <th>Handwritten Value (Editable)</th>
+              <th>Crops</th>
+              <th>Confidence</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="kvBody">
+            <tr><td colspan="6" style="color:var(--muted);">Upload or scan an English form and click "Extract Boxes &amp; Key-Value Pairs".</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- All Boxes Table -->
+      <div id="boxesView" class="hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>Box ID</th>
+              <th>Class</th>
+              <th>Crop</th>
+              <th>Raw OCR</th>
+              <th>Editable Text</th>
+              <th>Conf</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="boxesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentImageBase64 = null;
+    let currentFilename = "scanned_form.png";
+    let currentRecordId = null;
+    let currentExtracted = null;
+    let activePairIndex = null;
+    let activeBoxIndex = null;
+    let mediaStream = null;
+
+    function switchInputMode(mode) {
+      document.getElementById("tabUpload").classList.toggle("active", mode === "upload");
+      document.getElementById("tabScan").classList.toggle("active", mode === "scan");
+      document.getElementById("uploadPane").classList.toggle("hidden", mode !== "upload");
+      document.getElementById("scanPane").classList.toggle("hidden", mode !== "scan");
+      if (mode !== "scan") stopCamera();
+    }
+
+    function switchResultView(view) {
+      document.getElementById("viewKvBtn").classList.toggle("active", view === "kv");
+      document.getElementById("viewBoxesBtn").classList.toggle("active", view === "boxes");
+      document.getElementById("kvView").classList.toggle("hidden", view !== "kv");
+      document.getElementById("boxesView").classList.toggle("hidden", view !== "boxes");
+    }
+
+    function showPreviewImage(src) {
+      document.getElementById("emptyPreview").classList.add("hidden");
+      document.getElementById("canvasWrap").classList.remove("hidden");
+      document.getElementById("previewImg").src = src;
+    }
+
+    function onFileSelected(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      currentFilename = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentImageBase64 = reader.result;
+        currentExtracted = null;
+        activePairIndex = null;
+        activeBoxIndex = null;
+        showPreviewImage(currentImageBase64);
+        document.getElementById("extractBtn").disabled = false;
+        setStatus("Loaded file: " + file.name);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function startCamera() {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        document.getElementById("cameraVideo").srcObject = mediaStream;
+        setStatus("Camera active. Align form and click Capture Snapshot.");
+      } catch (err) {
+        setStatus("Camera unavailable: " + err.message);
+      }
+    }
+
+    function stopCamera() {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
+      }
+    }
+
+    function captureSnapshot() {
+      const video = document.getElementById("cameraVideo");
+      if (!video.videoWidth) {
+        setStatus("Start the camera first.");
+        return;
+      }
+      const canvas = document.getElementById("snapCanvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext("2d").drawImage(video, 0, 0);
+      currentImageBase64 = canvas.toDataURL("image/png");
+      currentFilename = "scan_" + Date.now() + ".png";
+      currentExtracted = null;
+      showPreviewImage(currentImageBase64);
+      document.getElementById("extractBtn").disabled = false;
+      setStatus("Captured snapshot (" + canvas.width + "x" + canvas.height + "). Ready to extract.");
+    }
+
+    function setStatus(msg) {
+      document.getElementById("statusBar").textContent = msg;
+    }
+
+    async function runExtraction() {
+      if (!currentImageBase64) return;
+      const btn = document.getElementById("extractBtn");
+      btn.disabled = true;
+      setStatus("Detecting printed labels & handwritten entries, running English OCR & pairing...");
+      try {
+        const resp = await fetch("/api/v1/forms/extract-and-store", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            image_base64: currentImageBase64,
+            filename: currentFilename,
+            preset: document.getElementById("formPreset").value,
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "Extraction failed");
+        currentRecordId = data.record_id;
+        currentExtracted = data.extracted;
+        activePairIndex = null;
+        activeBoxIndex = null;
+        renderResults();
+        syncCanvasSize();
+        setStatus(
+          "Done in " + (currentExtracted.elapsed_seconds || "?") + "s | OCR: " +
+          (currentExtracted.ocr_backend || "local") + " | " +
+          (currentExtracted.total_kv_pairs || 0) + " key-value pairs, " +
+          (currentExtracted.total_fields || 0) + " boxes."
+        );
+      } catch (err) {
+        setStatus("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function syncCanvasSize() {
+      const img = document.getElementById("previewImg");
+      const canvas = document.getElementById("overlayCanvas");
+      if (!img.naturalWidth) return;
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      drawOverlay();
+    }
+
+    function drawOverlay() {
+      const canvas = document.getElementById("overlayCanvas");
+      const ctx = canvas.getContext("2d");
+      if (!canvas.width || !canvas.height) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!currentExtracted || !currentExtracted.pages || !currentExtracted.pages.length) return;
+
+      const page = currentExtracted.pages[0];
+      const fields = page.fields || [];
+      const pairs = page.kv_pairs || [];
+
+      const showPrinted = document.getElementById("chkPrinted").checked;
+      const showHandwritten = document.getElementById("chkHandwritten").checked;
+      const showCheckbox = document.getElementById("chkCheckbox").checked;
+      const showLinks = document.getElementById("chkLinks").checked;
+
+      fields.forEach((f, idx) => {
+        const rtype = f.region_type || "handwritten";
+        if (rtype === "printed" && !showPrinted) return;
+        if (rtype === "handwritten" && !showHandwritten) return;
+        if (rtype === "checkbox" && !showCheckbox) return;
+        const [x1, y1, x2, y2] = f.bbox_pixels || [0, 0, 0, 0];
+        const isSel = activeBoxIndex === idx;
+        let color = "#22c55e";
+        if (rtype === "printed") color = "#38bdf8";
+        else if (rtype === "checkbox") color = "#f59e0b";
+
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = isSel ? 4 : 2;
+        if (rtype === "printed") ctx.setLineDash([6, 4]);
+        ctx.fillStyle = rtype === "printed"
+          ? "rgba(56, 189, 248, 0.10)"
+          : rtype === "checkbox"
+          ? "rgba(245, 158, 11, 0.14)"
+          : "rgba(34, 197, 94, 0.14)";
+        ctx.fillRect(x1, y1, x2 - x1, y2 - y1);
+        ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+        ctx.restore();
+      });
+
+      if (showLinks) {
+        pairs.forEach((p, idx) => {
+          const isSel = activePairIndex === idx;
+          if (!p.key_bbox || !p.value_bbox) return;
+          if (!isSel && activePairIndex !== null) return;
+
+          const [kx1, ky1, kx2, ky2] = p.key_bbox;
+          const [vx1, vy1, vx2, vy2] = p.value_bbox;
+          ctx.save();
+          ctx.strokeStyle = isSel ? "#f43f5e" : "rgba(248, 250, 252, 0.45)";
+          ctx.lineWidth = isSel ? 3 : 1.5;
+          ctx.beginPath();
+          ctx.moveTo((kx1 + kx2) / 2, (ky1 + ky2) / 2);
+          ctx.lineTo((vx1 + vx2) / 2, (vy1 + vy2) / 2);
+          ctx.stroke();
+          if (isSel) {
+            ctx.strokeStyle = "#38bdf8";
+            ctx.lineWidth = 4;
+            ctx.strokeRect(kx1, ky1, kx2 - kx1, ky2 - ky1);
+            ctx.strokeStyle = "#22c55e";
+            ctx.strokeRect(vx1, vy1, vx2 - vx1, vy2 - vy1);
+          }
+          ctx.restore();
+        });
+      }
+    }
+
+    document.getElementById("overlayCanvas").addEventListener("click", (evt) => {
+      if (!currentExtracted || !currentExtracted.pages || !currentExtracted.pages.length) return;
+      const canvas = evt.target;
+      const rect = canvas.getBoundingClientRect();
+      const sx = canvas.width / rect.width;
+      const sy = canvas.height / rect.height;
+      const px = (evt.clientX - rect.left) * sx;
+      const py = (evt.clientY - rect.top) * sy;
+
+      const page = currentExtracted.pages[0];
+      const pairs = page.kv_pairs || [];
+      const pairIdx = pairs.findIndex(p => {
+        const vb = p.value_bbox;
+        const kb = p.key_bbox;
+        const inVal = vb && px >= vb[0] && px <= vb[2] && py >= vb[1] && py <= vb[3];
+        const inKey = kb && px >= kb[0] && px <= kb[2] && py >= kb[1] && py <= kb[3];
+        return inVal || inKey;
+      });
+      if (pairIdx >= 0) {
+        selectPair(pairIdx);
+        const row = document.getElementById("kvRow_" + pairIdx);
+        if (row) row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    function selectPair(idx) {
+      activePairIndex = idx;
+      document.querySelectorAll("#kvBody tr").forEach((tr, i) => {
+        tr.classList.toggle("active-row", i === idx);
+      });
+      drawOverlay();
+    }
+
+    function selectBox(idx) {
+      activeBoxIndex = idx;
+      document.querySelectorAll("#boxesBody tr").forEach((tr, i) => {
+        tr.classList.toggle("active-row", i === idx);
+      });
+      drawOverlay();
+    }
+
+    function renderResults() {
+      const page = (currentExtracted && currentExtracted.pages && currentExtracted.pages[0]) || {};
+      const fields = page.fields || [];
+      const pairs = page.kv_pairs || [];
+
+      document.getElementById("kvCount").textContent = pairs.length;
+      document.getElementById("boxCount").textContent = fields.length;
+      document.getElementById("recordMeta").textContent = currentRecordId ? ("Record: " + currentRecordId) : "";
+      document.getElementById("saveEditsBtn").disabled = !fields.length && !pairs.length;
+      document.getElementById("exportBtn").disabled = !currentExtracted;
+
+      const kvBody = document.getElementById("kvBody");
+      if (!pairs.length) {
+        kvBody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">No Key-Value pairs found. Switch to "All Detected Boxes" to inspect raw boxes.</td></tr>';
+      } else {
+        kvBody.innerHTML = pairs.map((p, idx) => `
+          <tr id="kvRow_${idx}" onclick="selectPair(${idx})">
+            <td><span class="badge printed">${escapeHtml(p.pairing_method)}</span></td>
+            <td><input class="edit-word kv-key" data-idx="${idx}" value="${escapeAttr(p.key_text || "")}" /></td>
+            <td><input class="edit-word kv-val" data-idx="${idx}" value="${escapeAttr(p.value_text || "")}" /></td>
+            <td>
+              ${p.key_crop_path ? `<img class="crop-thumb" src="/api/v1/crop?path=${encodeURIComponent(p.key_crop_path)}" alt="key" style="margin-bottom:4px;" />` : ""}
+              ${p.value_crop_path ? `<img class="crop-thumb" src="/api/v1/crop?path=${encodeURIComponent(p.value_crop_path)}" alt="val" />` : ""}
+            </td>
+            <td>
+              <strong>${Number(p.composite_confidence || 0).toFixed(2)}</strong>
+              <div class="conf-meta">K:${Number(p.key_confidence || 0).toFixed(2)} / V:${Number(p.value_confidence || 0).toFixed(2)}</div>
+            </td>
+            <td>
+              <span class="badge ${escapeAttr(p.status)}">${escapeHtml(p.status)}</span>
+              <div class="conf-meta">${escapeHtml(p.review_model || "rule_fallback")}</div>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      const boxesBody = document.getElementById("boxesBody");
+      if (!fields.length) {
+        boxesBody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">No boxes detected.</td></tr>';
+      } else {
+        boxesBody.innerHTML = fields.map((f, idx) => `
+          <tr onclick="selectBox(${idx})">
+            <td><strong>${escapeHtml(f.field_id)}</strong></td>
+            <td><span class="badge ${escapeAttr(f.region_type || 'handwritten')}">${escapeHtml(f.region_type || 'handwritten')}</span></td>
+            <td><img class="crop-thumb" src="/api/v1/crop?path=${encodeURIComponent(f.crop_path || '')}" alt="crop" /></td>
+            <td style="color:var(--muted);">${escapeHtml(f.raw_text || "")}</td>
+            <td><input class="edit-word box-val" data-idx="${idx}" value="${escapeAttr(f.normalized_text || "")}" /></td>
+            <td>${Number(f.composite_confidence || 0).toFixed(2)}</td>
+            <td><span class="badge ${escapeAttr(f.status)}">${escapeHtml(f.status)}</span></td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    async function saveEdits() {
+      if (!currentRecordId || !currentExtracted) return;
+      const page = currentExtracted.pages[0];
+      const pairs = page.kv_pairs || [];
+      const fields = page.fields || [];
+
+      document.querySelectorAll("input.kv-key").forEach(inp => {
+        const idx = Number(inp.dataset.idx);
+        if (pairs[idx]) pairs[idx].key_text = inp.value;
+      });
+      document.querySelectorAll("input.kv-val").forEach(inp => {
+        const idx = Number(inp.dataset.idx);
+        if (pairs[idx]) pairs[idx].value_text = inp.value;
+      });
+      document.querySelectorAll("input.box-val").forEach(inp => {
+        const idx = Number(inp.dataset.idx);
+        if (fields[idx]) fields[idx].normalized_text = inp.value;
+      });
+
+      const resp = await fetch("/api/v1/forms/records/" + encodeURIComponent(currentRecordId), {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ extracted: currentExtracted }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        setStatus("Save failed: " + (data.detail || resp.status));
+        return;
+      }
+      setStatus("Saved edited keys and values locally.");
+    }
+
+    function exportJson() {
+      if (!currentExtracted) return;
+      const blob = new Blob([JSON.stringify(currentExtracted, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = (currentExtracted.document_id || "specform_output") + ".json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function triggerSync() {
+      const resp = await fetch("/api/v1/forms/sync", { method: "POST" });
+      const data = await resp.json();
+      setStatus(`Sync run: synced=${data.synced_count}, pending=${data.pending_count}`);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/"/g,"&quot;");
+    }
+  </script>
+</body>
+</html>

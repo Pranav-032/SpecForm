@@ -1,0 +1,291 @@
+{
+  "form_name": "eci_form_6",
+  "page_name": "page_1",
+  "source_image": "C:\\Users\\Vaibhav\\Desktop\\ASYNAPSE2.0\\input_forms\\form1\\page1\\Form_6_English-1.png",
+  "threshold": 0.05,
+  "alignment": {
+    "used_template": true,
+    "aligned": true,
+    "inliers": 3257
+  },
+  "selected_exclusive_options": {
+    "relative_type_checkboxes": null,
+    "aadhaar_selection": null,
+    "gender_checkboxes": null,
+    "age_proof_checkboxes": null
+  },
+  "checkboxes": [
+    {
+      "checkbox_id": "relative_type_checkboxes.father",
+      "group_id": "relative_type_checkboxes",
+      "option_name": "father",
+      "field_class": "checkbox_group",
+      "mutually_exclusive": true,
+      "bbox": [
+        88,
+        1078,
+        150,
+        1125
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "relative_type_checkboxes.mother",
+      "group_id": "relative_type_checkboxes",
+      "option_name": "mother",
+      "field_class": "checkbox_group",
+      "mutually_exclusive": true,
+      "bbox": [
+        360,
+        1078,
+        422,
+        1125
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "relative_type_checkboxes.husband",
+      "group_id": "relative_type_checkboxes",
+      "option_name": "husband",
+      "field_class": "checkbox_group",
+      "mutually_exclusive": true,
+      "bbox": [
+        682,
+        1078,
+        743,
+        1125
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "relative_type_checkboxes.wife",
+      "group_id": "relative_type_checkboxes",
+      "option_name": "wife",
+      "field_class": "checkbox_group",
+      "mutually_exclusive": true,
+      "bbox": [
+        1003,
+        1078,
+        1064,
+        1125
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "relative_type_checkboxes.legal_guardian",
+      "group_id": "relative_type_checkboxes",
+      "option_name": "legal_guardian",
+      "field_class": "checkbox_group",
+      "mutually_exclusive": true,
+      "bbox": [
+        88,
+        1129,
+        150,
+        1174
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "aadhaar_checkbox",
+      "group_id": "aadhaar_selection",
+      "option_name": "aadhaar_checkbox",
+      "field_class": "aadhaar_field",
+      "mutually_exclusive": true,
+      "bbox": [
+        141,
+        1552,
+        197,
+        1592
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "no_aadhaar_checkbox",
+      "group_id": "aadhaar_selection",
+      "option_name": "no_aadhaar_checkbox",
+      "field_class": "aadhaar_field",
+      "mutually_exclusive": true,
+      "bbox": [
+        141,
+        1616,
+        197,
+        1655
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "gender_checkboxes.male",
+      "group_id": "gender_checkboxes",
+      "option_name": "male",
+      "field_class": "gender_checkbox",
+      "mutually_exclusive": true,
+      "bbox": [
+        357,
+        1676,
+        416,
+        1718
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "gender_checkboxes.female",
+      "group_id": "gender_checkboxes",
+      "option_name": "female",
+      "field_class": "gender_checkbox",
+      "mutually_exclusive": true,
+      "bbox": [
+        626,
+        1676,
+        685,
+        1718
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "gender_checkboxes.third_gender",
+      "group_id": "gender_checkboxes",
+      "option_name": "third_gender",
+      "field_class": "gender_checkbox",
+      "mutually_exclusive": true,
+      "bbox": [
+        892,
+        1676,
+        952,
+        1718
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "age_proof_checkboxes.doc_1_birth_certificate",
+      "group_id": "age_proof_checkboxes",
+      "option_name": "doc_1_birth_certificate",
+      "field_class": "age_proof_checkbox",
+      "mutually_exclusive": false,
+      "bbox": [
+        141,
+        1847,
+        197,
+        1884
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "age_proof_checkboxes.doc_2_aadhaar_card",
+      "group_id": "age_proof_checkboxes",
+      "option_name": "doc_2_aadhaar_card",
+      "field_class": "age_proof_checkbox",
+      "mutually_exclusive": false,
+      "bbox": [
+        141,
+        1889,
+        197,
+        1927
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "age_proof_checkboxes.doc_3_pan_card",
+      "group_id": "age_proof_checkboxes",
+      "option_name": "doc_3_pan_card",
+      "field_class": "age_proof_checkbox",
+      "mutually_exclusive": false,
+      "bbox": [
+        627,
+        1889,
+        683,
+        1927
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "age_proof_checkboxes.doc_4_driving_license",
+      "group_id": "age_proof_checkboxes",
+      "option_name": "doc_4_driving_license",
+      "field_class": "age_proof_checkbox",
+      "mutually_exclusive": false,
+      "bbox": [
+        1044,
+        1889,
+        1100,
+        1927
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "age_proof_checkboxes.doc_5_class_10_12_cert",
+      "group_id": "age_proof_checkboxes",
+      "option_name": "doc_5_class_10_12_cert",
+      "field_class": "age_proof_checkbox",
+      "mutually_exclusive": false,
+      "bbox": [
+        141,
+        1931,
+        197,
+        1969
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    },
+    {
+      "checkbox_id": "age_proof_checkboxes.doc_6_indian_passport",
+      "group_id": "age_proof_checkboxes",
+      "option_name": "doc_6_indian_passport",
+      "field_class": "age_proof_checkbox",
+      "mutually_exclusive": false,
+      "bbox": [
+        1044,
+        1931,
+        1100,
+        1969
+      ],
+      "ink_ratio": 0.0,
+      "max_component_area": 0,
+      "checked": false,
+      "selected": false
+    }
+  ]
+}

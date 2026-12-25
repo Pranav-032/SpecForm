@@ -1,0 +1,36 @@
+# Python artifacts & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.tmp/
+
+# Runtime SQLite WAL databases, uploads, crops & test fixtures
+data/
+*.db
+*.db-wal
+*.db-shm
+doc_extractor/output_crops/
+ASYNAPSE2.0/extract/outputs/
+
+# Cached offline OCR weights (download or cache locally)
+doc_extractor/models/
+*.ckpt
+*.safetensors
+*.onnx
+
+# IDE & OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+.venv/
+__pycache__/
+*.pyc
+.env
+doc_extractor/models/paddle_cache/
+
